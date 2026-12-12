@@ -97,9 +97,16 @@ package() {
         -e 's|^Exec=/usr/share/positron/positron --new-window %F$|Exec=/usr/bin/positron --new-window %F|' \
         "$pkgdir/usr/share/applications/positron.desktop"
 
-    sed -i \
-        -e 's|^Exec=/usr/share/positron/positron --open-url %U$|Exec=/usr/bin/positron --open-url %U|' \
-        "$pkgdir/usr/share/applications/positron-url-handler.desktop"
+    local _url_handler
+    for _url_handler in \
+        "$pkgdir/usr/share/applications/positron.UrlHandler.desktop" \
+        "$pkgdir/usr/share/applications/positron-url-handler.desktop"; do
+        if [[ -f "$_url_handler" ]]; then
+            sed -i \
+                -e 's|^Exec=/usr/share/positron/positron --open-url %U$|Exec=/usr/bin/positron --open-url %U|' \
+                "$_url_handler"
+        fi
+    done
 
     chmod 4755 "$pkgdir/usr/share/positron/chrome-sandbox"
 
